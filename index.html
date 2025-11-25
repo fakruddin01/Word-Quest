@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Word Quest</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <main class="app">
+
+    <section id="welcome-screen" class="screen screen--active">
+
+      <header class="main-header">
+        <div class="brand">
+          <div class="brand-icon"></div>
+          <span class="brand-name">Word Quest</span>
+        </div>
+
+        <nav class="main-nav">
+          <a href="#" class="nav-link">About</a>
+          <a href="#" class="nav-link">How to Play</a>
+        </nav>
+      </header>
+
+
+      <div class="hero">
+        <div class="hero-image">
+          <div class="hero-wave hero-wave-1"></div>
+          <div class="hero-wave hero-wave-2"></div>
+          <div class="hero-wave hero-wave-3"></div>
+        </div>
+
+        <div class="hero-content">
+          <h1>Welcome to Word Quest</h1>
+          <p class="hero-text">
+            Improve Your English, One Word at a Time. Guess the word from the
+            given clues and build your A1–A2 level vocabulary in a fun and
+            engaging way.
+          </p>
+
+          <button id="start-game" class="btn btn-primary hero-button">
+            Start New Game
+          </button>
+        </div>
+      </div>
+    </section>
+
+
+    <section id="game-screen" class="screen">
+
+      <header class="game-header-main">
+        <div class="game-logo-icon"></div>
+        <span class="game-logo-text">WordGuesser</span>
+      </header>
+
+      <div class="game-divider"></div>
+
+      <div class="game-stats-row">
+        <div class="stat-card">
+          <span class="stat-label">Question</span>
+          <span class="stat-value"><span id="question-number">1</span> / 10</span>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-label">Lives Remaining</span>
+          <div class="lives-display">
+            <span id="lives-hearts" class="lives-hearts">❤❤❤❤❤</span>
+            <span id="lives" class="lives-count">5</span>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <span class="stat-label">Score</span>
+          <span class="stat-value" id="score">0</span>
+        </div>
+      </div>
+
+
+      <div class="game-main-card">
+        <p id="masked-word" class="big-word">_ _ _ _ _</p>
+        <p class="big-word-subtitle">
+          Guess the word! Enter a letter or the full word below.
+        </p>
+
+        <!-- Hint Display -->
+        <div class="hint-box">
+          <span class="hint-label">💡 Hint:</span>
+          <span id="hint-text" class="hint-text">...</span>
+        </div>
+
+        <div id="feedback" class="feedback-pill"></div>
+
+        <div class="guess-row">
+          <input id="guess-input" type="text" autocomplete="off" placeholder="Enter a letter or word" />
+          <button id="submit-guess" class="btn btn-primary guess-btn">
+            Guess <span class="guess-arrow">➤</span>
+          </button>
+        </div>
+
+        <!-- Skip Button -->
+        <button id="skip-question" class="btn btn-skip">
+          Skip Question
+        </button>
+      </div>
+
+
+      <div class="used-letters-card">
+        <p class="used-letters-title">Used Letters</p>
+        <div id="used-letters" class="used-letters-list">
+
+        </div>
+      </div>
+    </section>
+
+
+    <section id="results-screen" class="screen">
+      <div class="card card--results">
+        <h2 class="results-title">Great Effort!</h2>
+
+
+        <div class="results-top-row">
+          <div class="results-score-card">
+            <span class="results-label">Your Score</span>
+            <span id="final-score" class="results-score-value">0</span>
+          </div>
+
+          <div class="results-words-card">
+            <div class="results-words-header">
+              <span class="results-label">Words Correct</span>
+              <span class="results-words-count">
+                <span id="correct-count">0</span>/<span id="total-count">10</span>
+              </span>
+            </div>
+            <div class="results-progress">
+              <div id="results-progress-fill" class="results-progress-fill"></div>
+            </div>
+            <p id="results-progress-text" class="results-progress-text">
+              Keep it up!
+            </p>
+          </div>
+        </div>
+
+        <!-- Listeler -->
+        <div class="results-lists-row">
+          <div class="results-column results-column--correct">
+            <h3>Correct Answers</h3>
+            <ul id="correct-list"></ul>
+          </div>
+          <div class="results-column results-column--missed">
+            <h3>Missed Words</h3>
+            <ul id="incorrect-list"></ul>
+          </div>
+        </div>
+
+        <!-- Butonlar -->
+        <div class="results-actions">
+          <button id="back-home" class="btn btn-ghost">View Progress</button>
+          <button id="play-again" class="btn btn-primary">Play Again</button>
+        </div>
+      </div>
+    </section>
+
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
